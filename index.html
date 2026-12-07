@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UWC Dilijan Political Spectrum Test</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2a26;--mut:#6b756f;--acc:#1f6f5c;--line:#dcd8cc;--hi:#e6f2ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--card:#1b2420;--ink:#ecefe9;--mut:#9aa69f;--acc:#5fc2a8;--line:#2e3a35;--hi:#22332d}}
+:root[data-theme="dark"]{--bg:#121816;--card:#1b2420;--ink:#ecefe9;--mut:#9aa69f;--acc:#5fc2a8;--line:#2e3a35;--hi:#22332d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}h2{font-size:1.25rem;line-height:1.3;margin:20px 0 14px}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:0 0 10px}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);background:var(--hi);outline:none}
+.sel{border-color:var(--acc);background:var(--hi)}
+.go{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:600;margin-top:14px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin:0 0 8px}
+.tag{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.quote{font-style:italic;color:var(--acc);margin:0 0 4px}
+.ax{margin:14px 0}.ax .l{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut)}
+.track{position:relative;height:8px;background:var(--line);border-radius:9px;margin-top:5px}.dot{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--acc);transform:translateX(-50%)}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:18px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px}.mini b{display:block;font-size:1.05rem}
+.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:11px 18px;margin:14px 8px 0 0}
+</style></head><body><main id="app"></main>
+<script>
+// option: [label, Engagement, Market(right+), Institutions(trust+), Outlook(global+), subject]
+const Q=[
+["You just got morning swept. What’s your reaction?",[["Keep sleeping. You already missed one class, what’s four more?",-2,0,-1,0],["Find a loophole in the sweep rules and argue your case",1,1,-1,0],["Scram to make it just before attendance",0,0,1,0],["Write long apology emails to all your teachers",1,0,2,0]]],
+["You dislike how Stuco operates. What do you do?",[["Talk to your toon rep",1,0,2,0],["Impeach the cores",2,0,-1,0],["Do nothing",-2,0,0,0],["Protest for another election",2,-1,-2,0]]],
+["You have a test tomorrow and you forgot.",[["Study the period before",0,1,1,0,"math"],["Go to med and hope Dr Nara keeps you",-1,-1,-1,0],["Wing it and pray",-1,1,0,-1],["Convince the teacher the whole class agrees (they don’t) to postpone it",2,-1,-1,0,"glopo"]]],
+["How far away should your roommate’s country be?",[["Same country, please",0,0,0,-2],["A neighbour is nice",0,0,0,-1],["Other side of the continent",0,0,0,1],["The furthest point on the map",0,0,0,2]]],
+["Your friend paid for your shawarma and said you don’t need to pay them back.",[["Pay them back tonight. Debts are debts",0,2,1,0],["Buy them one next week, it evens out",0,0,0,1],["Gratefully accept. From each according to their wallet",0,-2,0,0],["Start a shared spreadsheet to track it",1,1,1,0,"math"]]],
+["Someone stole your favourite snack from the fridge.",[["Long aggressive paragraph in the group chat so the thief feels shame",1,0,1,0,"lit"],["Go to Inna and buy more",0,1,-1,0],["Take someone else’s food in retaliation",0,0,-2,-1],["Be upset, move on with your day",-1,0,0,0]]],
+["You’re baking and find the missing ingredient in the fridge, with someone else’s name on it.",[["Text the group chat to ask who has some",0,0,1,1],["Go back to the store and buy it",0,1,0,0],["A little missing from theirs won’t hurt",0,-1,-2,0],["Call that person and ask to borrow it",1,0,1,0]]],
+["You just got accepted to UWC. What’s your first thought?",[["Finally, a place that actually believes in global citizenship",1,0,0,2],["A scholarship. I owe it to everyone to make it count",0,1,1,0],["Time to change the world. Starting with the dorm",2,0,-1,0],["Is this a bubble? I’ll believe it when I see it",0,0,-1,-1]]],
+["Caf food or shawarma?",[["Caf. It’s free and I have no energy to order",0,-1,1,0],["Order in most of the week, check bank account, feel bad, caf",0,0,0,0],["Shawarma sometimes, caf mostly",0,1,0,0],["Shawarma until my stomach starts to rot",0,2,-1,0]]],
+["You have nothing due this weekend.",[["FRIDAY NIGHT LET’S GO",1,0,0,1],["Sleep right after school, wake up 24 hours later",-2,0,0,0],["Extra time to lock in",0,1,0,0,"math"],["Order in, movie, board games",0,0,1,0,"art"]]],
+["Stuco, Soco, Sustco or Foodco?",[["Stuco. I’ll endure the endless meetings",2,0,2,0,"glopo"],["Soco. Counting LoT points is my idea of fun",1,-1,0,1,"art"],["Sustco. If food waste doesn’t drop, no sushi day",1,-2,0,1,"sci"],["Foodco. Watching people reach for snacks is my favourite sport",1,1,0,0,"sci"]]],
+["How is/was your first term?",[["Generational lock in",1,1,1,0],["Begging everybody to join my RE",2,0,0,1],["More time stuck on campus than out (IYKYK)",0,0,-2,-1],["Counting the days till winter break",-2,0,0,0]]],
+["Favourite CAS allocation?",[["Finance",0,2,0,0,"econ"],["Research and Content",1,0,0,1,"hist"],["Media and Communication",1,0,-1,0,"lit"],["Planning and Logistics",1,0,2,0,"math"]]],
+["Do you like MUN?",[["Yes. 15+ conferences, I own a blazer",2,0,1,2,"glopo"],["Yes, for the socials and snacks",0,0,0,1],["Nobody has ever solved anything in a committee",0,0,-1,-2],["Tried once. Left",-2,0,0,0]]],
+["The school board holds a lot of power over decisions. Should students get more say?",[["Yes, with a binding student vote",1,-1,-2,0],["Yes, but through formal representatives",1,0,2,0,"glopo"],["The board has the long-term view",-1,1,2,0],["It’s a school, not a democracy",0,1,1,-1]]],
+["One spot left on a school trip. Who should get it?",[["A lottery, so everyone has an equal chance",0,-2,1,0],["The one who’s been on the most trips and asks Gor how his day’s going every time",0,1,-2,0]]],
+["A classmate criticises your country harshly. You…",[["Defend it. It’s my home",1,0,1,-2],["Agree and add three more points",1,0,-1,1],["“Fair point.” Change the subject",-1,0,0,0],["Ask for their sources, then critique theirs",1,0,0,0,"hist"]]],
+["Your future salary will be taxed at 40%. Reaction?",[["Great, fund the hospitals",0,-2,1,0,"glopo"],["Fine, as long as it’s spent well",0,0,1,0],["Absolutely not, I earned this",0,2,0,0,"econ"],["Only if the money stays in my own country",0,0,0,-2]]],
+["“Students who pay full fees should get a few more privileges.”",[["Strongly agree",0,2,0,0,"econ"],["Somewhat agree",0,1,0,0],["Neutral",-1,0,0,0],["Disagree",0,-2,0,1,"glopo"]]],
+["A revolution succeeds, then turns violent. Was it worth it?",[["You can’t make an omelette without breaking eggs",1,-1,-2,0,"hist"],["Reforms beat revolutions every time",0,0,2,0,"hist"],["Depends who writes the history",1,0,-1,-1,"lit"],["I need three more sources",1,0,0,0,"hist"]]],
+["How should cleaning duties be distributed among students?",[["A rota. Everyone cleans equally",0,-1,1,0],["Whoever makes the mess cleans it",0,1,0,0],["Volunteers only. The ones who care will do it",0,1,-2,0],["An elected cleaning committee that can fine offenders",1,0,2,0,"glopo"]]],
+["How hot should your Dilitimes take be?",[["Direct attack. Freedom of speech, guys",2,0,-1,0,"lit"],["I’ll trust them to reformulate mine",0,0,2,0],["Who gave them this power?",1,0,-2,0],["A mild take that offends nobody",-1,0,0,0,"art"]]],
+["UWC proposes cutting flights home from two a year to one, for the climate. Reaction?",[["Fair. Someone has to start",1,-1,1,1,"sci"],["Only after the biggest polluters do it first",1,-2,-1,1],["Offsets and cleaner tech. Hands off my flights",0,2,0,0,"sci"],["Easy for some to say. I only get one trip home as it is",0,-1,-1,-1]]],
+["What do you actually think about UWC that you don’t say out loud?",[["Honestly, I didn’t expect it to be this way before I came here",0,0,-1,-1],["Give me the mic at Monday briefing once",2,0,-2,0],["It’s the best thing that’s ever happened to me, and I mean it",1,0,2,2],["Great mission. Run like a company with a mission statement",1,-1,-1,0]]]
+];
+const AX=[["Engagement","Wait, I have physics first","Always at assembly"],["Economy","Left","Right"],["Institutions","Burn it down","Trust the process"],["Outlook","Local &amp; sceptical","Global citizen"]];
+const AR=[
+["Wait, I have physics first","Politically disengaged","Classic IB (not UWC) student. Probably came to UWC just for the IB. Your political ideology is surviving until Friday. You even come to Monday assembly sometimes.","Politically unavailable",[-1.3,0,0,0]],
+["Kurt Hahn Called","Liberal Internationalist","You believe in dialogue and have experience in 15+ MUNs. You use the phrase “global citizenship” without irony. Could turn slightly passive-aggressive.","Mr. UWC in the Yearbook Candidate",[.5,-.1,.6,.9]],
+["Sergey","Historically informed leftist","You use “from a historical perspective” way too much. You understand that political events do not happen in a vacuum. You genuinely tell your roommate their breakup is like the Congress of Vienna. Would you like to join debate?","7 predicted in Glopo/History",[.5,-.5,.2,-.1]],
+["Finance bro","Economic Right","You believe in markets, incentives and competition, and you’d like to work for Goldman Sachs one day. You would privatise the caf and will probably write your EE in econ.","The market will provide",[.4,.9,.4,-.2]],
+["No, actually, it depends.","Contrarian / ???","You question everything, including the question itself. You enjoy challenging both sides and arguing for the sake of arguing.","Devil’s advocate to devil’s advocate",[.9,0,-.1,-.9]],
+["Che Guevara","Revolutionary left","You’ve already drafted the manifesto, the protest schedule and the group chat name. Every problem is structural, and every meeting is a chance to organise.","The revolution starts at the Monday briefing",[.8,-.8,-.8,.1]],
+["Code of Conduct, Read in Full","Institutionalist","You read the whole thing. Twice. You know exactly which section the laundry room incident violates and you’ve been waiting for someone to ask. Toon time is sacred.","Mr. Rules Are Rules",[.4,.3,.9,-.3]],
+["The Dilitimes Comment Section","Anarchist / Libertarian","No rules, no cores, no mandatory Thursdays. Students should self-organise, ideally on Instagram. Unfortunately you’re also the one whose clothes were taken out of the laundry room.","Unmoderated and proud",[.2,.5,-.9,-.4]]
+];
+const CT=[
+["Iceland",[-.9,0,0,.1],"Nobody is stressed and the weather is also bad."],
+["Switzerland",[.3,.4,.8,.3],"Neutral, orderly, and there’s a referendum for everything."],
+["Sweden",[.4,-.6,.6,.8],"Consensus, high taxes, and a deep trust in committees."],
+["United States",[.5,.7,0,0],"Freedom, hustle and a strong opinion on everything."],
+["Singapore",[.5,.8,.8,-.2],"Efficient, orderly, and your timetable is colour-coded."],
+["Armenia",[.4,0,0,-.3],"Everyone has an opinion and will explain it over coffee."],
+["Netherlands",[.3,.3,.4,.6],"Pragmatic, global, and cycling to the meeting."],
+["United Kingdom",[.2,.5,.5,-.2],"Debating society energy and complaining about the weather."],
+["France",[.8,-.3,-.3,.2],"A strike is a lifestyle and you have a manifesto."]
+];
+const SJ=[["English Language and Literature",[0.6,-0.2,-0.3,0.3],{"lit":1},-0.96,"You analyse the caf menu for symbolism."],["English Literature",[0.2,-0.4,0.1,0.4],{"lit":0.8,"art":0.3},-0.2,"You’ve cried over a poem and you’d do it again."],["Armenian Literature",[0.4,0,0.3,-0.6],{"lit":0.4},0.58,"You can quote the classics, and you will, at dinner."],["Russian Literature",[0.3,0,-0.2,-0.5],{"lit":0.4},0.01,"Every conversation ends in a 600-page tragedy."],["Language and Culture",[0.2,-0.2,0.2,0.9],{"art":0.6},1.15,"You’re the reason the dorm has a flag wall."],["Spanish ab initio",[-0.5,0.2,0,0.3],{},1.32,"Hola. That’s the extent of the vocabulary, and the confidence."],["German ab initio",[-0.2,0.3,0.6,0.2],{},1.96,"Der, die, das. You have been defeated by articles."],["Russian ab initio",[-0.3,0,0.1,0.5],{},1.88,"You can read the metro signs and nothing else. Proudly."],["Biology",[0,-0.4,0.3,0.5],{"sci":0.6},0.97,"You have opinions about the caf’s ecosystem."],["Chemistry",[-0.2,0.3,0.5,-0.2],{"sci":0.6},0.63,"You’re suspicious of everything in the caf, chemically."],["Physics",[-0.5,0.2,0.4,-0.3],{"sci":0.6,"math":0.2},-0.15,"You have physics first, and you’re fine with it."],["Environmental Systems and Society",[0.5,-0.9,0.1,0.6],{"sci":1},0.18,"You noticed the food waste. You will mention it. Often."],["Computer Science",[-0.1,0.7,-0.2,-0.2],{"sci":0.3,"math":0.5},-0.74,"You’ve automated everything, including the group chat reminders."],["History",[0.5,-0.5,0.2,-0.1],{"hist":1.2},-1.6,"Everything is like the Congress of Vienna."],["Global Politics",[0.7,-0.1,0.6,0.6],{"glopo":1.2},-3.6,"You turn every roommate argument into a negotiation."],["Economics",[0.4,0.9,0.4,-0.1],{"econ":1.2},-1.14,"You explain opportunity cost at dinner. Nobody asked."],["Philosophy",[0.5,0.1,-0.7,-0.2],{"art":0.5,"lit":0.3},-0.7,"You question the question, then the answer, then the dinner menu."],["Geography",[0.1,-0.3,0.2,0.6],{"hist":0.3,"glopo":0.3},0.51,"You know where everyone is from, and which way is north."],["Math Analysis and Approaches",[-0.2,0.4,0.5,-0.1],{"math":0.8},0.08,"You enjoy a proof more than a party."],["Math Applications and Interpretations",[-0.4,0.3,0.3,0.2],{"math":0.8,"econ":0.3},-0.17,"You made a spreadsheet for this test, didn’t you."]];
+function pickSubject(n,sj){let b=0,m=-1e9;SJ.forEach((x,i)=>{let c=-x[1].reduce((t,y,k)=>t+(n[k]-y*K)**2,0)+x[3];for(const g in x[2])c+=1.5*x[2][g]*(sj[g]||0);if(c>m){m=c;b=i}});return [SJ[b][0],SJ[b][4]]}
+const mu=[0,1,2,3].map(k=>Q.reduce((s,q)=>s+q[1].reduce((t,o)=>t+o[k+1],0)/q[1].length,0));
+const sd=[0,1,2,3].map(k=>Math.sqrt(Q.reduce((s,q)=>{const a=q[1].map(o=>o[k+1]),m=a.reduce((x,y)=>x+y,0)/a.length;return s+a.reduce((x,y)=>x+y*y,0)/a.length-m*m},0)));
+const K=1.5;
+let i=0,v=[0,0,0,0],sj={},ans=[];
+const $=s=>document.querySelector(s),app=$("#app");
+function start(){i=0;v=[0,0,0,0];sj={};ans=[];app.innerHTML=`<p class="tag">UWC Dilijan</p><h1>The Political Spectrum Test</h1><p class="sub">${Q.length} questions about everyday life on campus. No political knowledge needed. Find out your archetype, your country and your subject.</p><button class="go" id="s">Start</button>`;$("#s").onclick=ask}
+function ask(){const q=Q[i];app.innerHTML=`<div class="meta"><span>Question ${i+1} of ${Q.length}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q[0]}</h2>`+q[1].map((o,j)=>`<button class="opt${ans[i]===j?" sel":""}" data-j="${j}">${o[0]}</button>`).join("")+(i>0?'<button class="ghost" id="b">← Back</button>':"");
+if(i>0)$("#b").onclick=()=>{i--;ask()};
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.j;++i<Q.length?ask():done()})}
+const d=(a,b)=>a.reduce((s,x,k)=>s+(x-b[k]*K)**2,0);
+function done(){v=[0,0,0,0];sj={};ans.forEach((j,x)=>{const o=Q[x][1][j];for(let k=0;k<4;k++)v[k]+=o[k+1];if(o[5])sj[o[5]]=(sj[o[5]]||0)+1});const n=v.map((x,k)=>(x-mu[k])/sd[k]);const a=AR.reduce((m,x)=>d(n,x[4])<d(n,m[4])?x:m);const c=CT.reduce((m,x)=>d(n,x[1])<d(n,m[1])?x:m);const s=pickSubject(n,sj);
+app.innerHTML=`<div class="card"><p class="tag">${a[1]}</p><h1>${a[0]}</h1><p class="quote">${a[3]}</p><p>${a[2]}</p></div>`+
+AX.map((x,k)=>`<div class="ax"><div class="l"><b style="color:var(--ink)">${x[0]}</b></div><div class="track"><span class="dot" style="left:${Math.max(4,Math.min(96,50+n[k]*22))}%"></span></div><div class="l"><span>${x[1]}</span><span>${x[2]}</span></div></div>`).join("")+
+`<div class="two"><div class="mini"><span class="tag">Country you’re most like</span><b>${c[0]}</b><span class="sub">${c[2]}</span></div><div class="mini"><span class="tag">Subject you enjoy most</span><b>${s[0]}</b><span class="sub">${s[1]}</span></div></div><button class="ghost" id="r">Retake</button><button class="ghost" id="c">Copy result</button>`;
+$("#r").onclick=start;$("#c").onclick=()=>{const t=`I got “${a[0]}” on the UWC Dilijan Political Spectrum Test. Country: ${c[0]}. Subject: ${s[0].replace(/&amp;/g,"&")}.`;try{navigator.clipboard.writeText(t);$("#c").textContent="Copied"}catch(e){$("#c").textContent=t}}}
+start();
+</script></body></html>
